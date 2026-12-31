@@ -169,6 +169,26 @@ def test_escape_in_search_only_closes_search_and_never_interrupts_the_turn(ui):
     ui.eval("api = originalApi; view.state.busy = false")
 
 
+def pointer_handlers_on_the_dialog(page):
+    box = page.call("Runtime.evaluate", {"expression": "document.querySelector('#dialog')"})["result"]["objectId"]
+    listeners = page.call("DOMDebugger.getEventListeners", {"objectId": box})["listeners"]
+    return sorted(l["type"] for l in listeners if l["type"].startswith("pointer"))
+
+
+def test_go_anywhere_gives_back_the_pointer_handlers_it_put_on_the_dialog(ui):
+    click(ui, "#quick")
+    ui.wait_for("document.activeElement.matches('.palette-search')")
+    key(ui, "Escape")
+    ui.wait_for("!dialog.open")
+    once = pointer_handlers_on_the_dialog(ui)
+    for _ in range(5):
+        click(ui, "#quick")
+        ui.wait_for("document.activeElement.matches('.palette-search')")
+        key(ui, "Escape")
+        ui.wait_for("!dialog.open")
+    assert pointer_handlers_on_the_dialog(ui) == once
+
+
 def test_side_panel_keeps_keyboard_focus_after_switching_and_closing(ui):
     click(ui, ".panel-toggle")
     ui.wait_for("!$('drawer').hidden")

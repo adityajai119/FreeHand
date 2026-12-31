@@ -2996,8 +2996,16 @@ function hitLine(line, q, before = 24) {
 
 function commandPalette() {
   closeMenus();
-  let timer, request;
-  const cancel = () => { clearTimeout(timer); request?.abort(); };
+  let timer, request, listening = null;
+  const cancel = () => {
+    clearTimeout(timer); request?.abort();
+    // Every dialog is this one element, so the handlers this palette put on it have to come off again.
+    if (listening) {
+      listening.box.removeEventListener("pointerup", listening.release);
+      listening.box.removeEventListener("pointercancel", listening.release);
+      listening = null;
+    }
+  };
   openDialog((box, done) => {
     box.setAttribute("aria-label", "Quick switcher");
     box.append(el("h2", "", "Go anywhere"));
@@ -3029,6 +3037,7 @@ function commandPalette() {
     };
     box.addEventListener("pointerup", release);
     box.addEventListener("pointercancel", release);
+    listening = { box, release };
     const run = (item) => { done(null); item.run(); };
     const mark = () => {
       results.querySelectorAll('[role="option"]').forEach((row, i) => {
