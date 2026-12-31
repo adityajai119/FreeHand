@@ -1242,7 +1242,8 @@
         const d = new Date();
         if (p === "year") d.setFullYear(d.getFullYear() - back, 0, 1);
         else if (p === "month") d.setMonth(d.getMonth() - back, 1);
-        else d.setDate(d.getDate() - 7 * (back + 1));
+        // A week is today and the six days before it, the days the chart has a bar for.
+        else d.setDate(d.getDate() - 6 - 7 * back);
         d.setHours(0, 0, 0, 0);
         return d.getTime() / 1000;
       };
