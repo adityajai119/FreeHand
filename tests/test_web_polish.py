@@ -83,6 +83,18 @@ def test_what_the_person_sent_is_a_bubble_on_the_right_as_wide_as_its_words(page
     })()""")
 
 
+def test_a_sent_message_takes_the_font_size_chosen_for_the_composer(page):
+    at = 1732500000
+    events = [{"type": "user", "n": 0, "at": at, "text": "make this bigger"},
+              {"type": "assistant", "at": at + 1, "text": "Done."}, {"type": "turn_end", "at": at + 2}]
+    page.eval(f"drawHistory({json.dumps(events)})")
+    page.wait_for("document.querySelectorAll('#log > .you > .text').length === 1")
+    page.eval("document.documentElement.style.setProperty('--user-font-size', '22px')")
+    # the composer and what the person sent read at the size picked in Appearance
+    assert page.eval("getComputedStyle(document.querySelector('#input')).fontSize") == "22px"
+    assert page.eval("getComputedStyle(document.querySelector('#log > .you > .text')).fontSize") == "22px"
+
+
 def test_sent_time_uses_the_messages_own_timestamp_on_hover_and_focus(page):
     events = turn([], changed=False)
     events.append({"type": "user", "n": 1, "text": "older format without a timestamp"})
