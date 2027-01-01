@@ -790,7 +790,7 @@ const nearBottom = () => view.stuck !== false;
 const syncLatest = () => {
   const b = $("latest");
   if (b) {
-    b.hidden = (nearBottom() && fromBottom() < 140) || !view.session;
+    b.hidden = (nearBottom() && fromBottom() < 140) || !view.session || Boolean(log.querySelector(".welcome"));
     b.textContent = view.unseenContent ? "New content · Back to latest ↓" : "Back to latest ↓";
   }
 };
@@ -801,6 +801,14 @@ const toBottom = () => {
   view.unseenContent = false;
   log.scrollTop = log.scrollHeight;
   lastScrollTop = log.scrollTop;
+  syncLatest();
+};
+// An empty conversation opens at the start of its welcome page: there is nothing below to follow.
+const toWelcome = () => {
+  view.stuck = false;
+  view.unseenContent = false;
+  log.scrollTop = 0;
+  lastScrollTop = 0;
   syncLatest();
 };
 function followScroll() {
@@ -2634,7 +2642,7 @@ function drawHistory(history, busy = false, older = null, previews = [], arrivin
     return;
   }
   log.replaceChildren(fragment);
-  if (!history.length) { log.append(welcome()); toBottom(); findAgain(); return; }
+  if (!history.length) { log.append(welcome()); toWelcome(); findAgain(); return; }
   if (busy) { ensureLive(); foldLive(); }             // opened while the model works
   if (busy) view.clock = Date.now();
   toBottom();
@@ -4871,7 +4879,7 @@ function clearSession(loading = false, going = null) {
   closeDrawer();
   if (location.hash) history.pushState(null, "", location.pathname);
   log.replaceChildren(welcome());
-  toBottom();
+  toWelcome();
   findAgain();
   setState(null);
   window.freehandSuggestions?.resume();

@@ -368,3 +368,14 @@ def test_watched_journal_append_does_not_jump_back_to_the_first_search_match(pag
     page.wait_for("finder.ranges.length === 41")
     assert page.eval("found.isConnected && finder.at === 19 && !view.stuck")
     assert abs(page.eval("found.getBoundingClientRect().top") - top) < 2
+
+
+def test_the_setup_page_opens_at_its_start_in_a_short_window(page):
+    page.set_viewport(420, 480)
+    page.call("Page.reload")
+    page.wait_for("Boolean(document.querySelector('#log .welcome .setup')) "
+                  "&& log.scrollHeight > log.clientHeight")
+    assert page.eval("log.scrollTop") == 0
+    brand = "document.querySelector('#log .welcome-brand').getBoundingClientRect().top"
+    assert page.eval(f"{brand} >= log.getBoundingClientRect().top")
+    assert page.eval("$('latest').hidden")
