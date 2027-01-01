@@ -368,8 +368,13 @@
     let fg = a.fg, bg = a.bg;
     if (a.inverse !== cursor) { const f = fg; fg = bg || "var(--term-bg)"; bg = f || "var(--term-fg)"; }
     const parts = [];
-    if (fg) parts.push(`color:${fg}`);
-    if (bg) parts.push(`background:${bg}`);
+    // The cursor's colours are variables, not a background of its own: panels.css paints the block from them
+    // while the terminal has focus and swaps it for an outline when focus is elsewhere.
+    if (cursor) parts.push(`--term-cursor-fg:${fg || "var(--term-bg)"}`, `--term-cursor-bg:${bg || "var(--term-fg)"}`);
+    else {
+      if (fg) parts.push(`color:${fg}`);
+      if (bg) parts.push(`background:${bg}`);
+    }
     if (a.bold) parts.push("font-weight:700");
     if (a.dim) parts.push("opacity:.65");
     if (a.italic) parts.push("font-style:italic");

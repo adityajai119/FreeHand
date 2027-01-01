@@ -83,6 +83,25 @@ def test_what_the_person_sent_is_a_bubble_on_the_right_as_wide_as_its_words(page
     })()""")
 
 
+def test_the_terminal_cursor_is_an_outline_when_focus_is_in_the_composer(page):
+    page.eval("""(() => {
+      const s = new FreehandTerminal.Screen(2, 20);
+      s.write("$ ls");
+      const dock = el("div", "termdock"), screen = el("div", "terminal-screen");
+      dock.id = "test-dock";
+      screen.tabIndex = 0;
+      dock.append(screen);
+      document.body.append(dock);
+      FreehandTerminal.render(s, screen);
+      window.cursorSpan = dock.querySelector(".cursor");
+    })()""")
+    page.eval("document.querySelector('#test-dock .terminal-screen').focus()")
+    assert page.eval("getComputedStyle(window.cursorSpan).backgroundColor") == "rgb(228, 228, 231)"
+    page.eval("document.querySelector('#input').focus()")   # focus moved to the message box
+    assert page.eval("getComputedStyle(window.cursorSpan).backgroundColor") == "rgba(0, 0, 0, 0)"
+    assert page.eval("getComputedStyle(window.cursorSpan).outlineStyle") == "solid"
+
+
 def test_sent_time_uses_the_messages_own_timestamp_on_hover_and_focus(page):
     events = turn([], changed=False)
     events.append({"type": "user", "n": 1, "text": "older format without a timestamp"})
