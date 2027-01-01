@@ -1729,6 +1729,7 @@ export default {
   "draft in its input": "Entwurf im Eingabefeld",
   "this session": "diese Sitzung",
   "Project menu": "Projektmenü",
+  "Path copied": "Pfad kopiert",
   "path copied": "Pfad kopiert",
   "No session matches.": "Keine passende Sitzung.",
   "Searching…": "Suche läuft…",

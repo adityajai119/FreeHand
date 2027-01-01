@@ -1484,6 +1484,7 @@ export default {
   "draft in its input": "輸入框中的草稿",
   "this session": "此工作階段",
   "Project menu": "專案選單",
+  "Path copied": "已複製路徑",
   "path copied": "已複製路徑",
   "No session matches.": "沒有相符的工作階段。",
   "Searching…": "正在搜尋…",

@@ -1534,6 +1534,7 @@ export default {
   "draft in its input": "入力欄の下書き",
   "this session": "このセッション",
   "Project menu": "プロジェクトメニュー",
+  "Path copied": "パスをコピーしました",
   "path copied": "パスをコピーしました",
   "No session matches.": "一致するセッションがありません。",
   "Searching…": "検索中…",

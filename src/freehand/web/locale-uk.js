@@ -1700,6 +1700,7 @@ export default {
   "draft in its input": "чернетка в полі введення",
   "this session": "цей сеанс",
   "Project menu": "Меню проєкту",
+  "Path copied": "Шлях скопійовано",
   "path copied": "шлях скопійовано",
   "No session matches.": "Відповідних сеансів немає.",
   "Searching…": "Пошук…",

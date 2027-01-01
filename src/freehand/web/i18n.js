@@ -1465,6 +1465,7 @@
     "draft in its input": "输入框中的草稿",
     "this session": "此会话",
     "Project menu": "项目菜单",
+    "Path copied": "已复制路径",
     "path copied": "已复制路径",
     "No session matches.": "没有匹配的会话。",
     "Searching…": "正在搜索…",
@@ -1831,7 +1832,8 @@
         localize(node, "text", node.nodeValue);
       }
       for (const node of root.querySelectorAll("[placeholder],[aria-label],[title]")) {
-        if (node.closest(excluded) && !node.closest(".code-tools,.web-copy")) continue;
+        // The conversation title's words are the person's own; its tooltip is chrome.
+        if (node.closest(excluded) && !node.closest(".code-tools,.web-copy") && node.id !== "title") continue;
         for (const key of ["placeholder", "aria-label", "title"]) {
           if (key === "title" && node.matches("#sessions .row, .proj-head")) continue;
           localize(node, key, node.getAttribute(key));

@@ -1700,6 +1700,7 @@ export default {
   "draft in its input": "rascunho no campo de entrada",
   "this session": "esta sessão",
   "Project menu": "Menu do projeto",
+  "Path copied": "Caminho copiado",
   "path copied": "caminho copiado",
   "No session matches.": "Nenhuma sessão encontrada.",
   "Searching…": "Pesquisando…",

@@ -1702,6 +1702,7 @@ export default {
   "draft in its input": "draf di kolom inputnya",
   "this session": "sesi ini",
   "Project menu": "Menu proyek",
+  "Path copied": "Path disalin",
   "path copied": "path disalin",
   "No session matches.": "Tidak ada sesi yang cocok.",
   "Searching…": "Mencari…",

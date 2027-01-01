@@ -1704,6 +1704,7 @@ export default {
   "draft in its input": "szkic w polu wpisywania",
   "this session": "ta sesja",
   "Project menu": "Menu projektu",
+  "Path copied": "Skopiowano ścieżkę",
   "path copied": "skopiowano ścieżkę",
   "No session matches.": "Brak pasujących sesji.",
   "Searching…": "Wyszukiwanie…",

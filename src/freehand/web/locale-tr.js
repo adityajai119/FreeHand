@@ -1690,6 +1690,7 @@ export default {
   "draft in its input": "giriş alanındaki taslak",
   "this session": "bu oturum",
   "Project menu": "Proje menüsü",
+  "Path copied": "Yol kopyalandı",
   "path copied": "yol kopyalandı",
   "No session matches.": "Eşleşen oturum yok.",
   "Searching…": "Aranıyor…",

@@ -1685,6 +1685,7 @@ export default {
   "draft in its input": "bản nháp trong ô nhập của phiên",
   "this session": "phiên này",
   "Project menu": "Menu dự án",
+  "Path copied": "Đã sao chép đường dẫn",
   "path copied": "đã sao chép đường dẫn",
   "No session matches.": "Không có phiên nào phù hợp.",
   "Searching…": "Đang tìm kiếm…",

@@ -1537,6 +1537,7 @@ export default {
   "draft in its input": "입력란의 초안",
   "this session": "이 세션",
   "Project menu": "프로젝트 메뉴",
+  "Path copied": "경로 복사됨",
   "path copied": "경로 복사됨",
   "No session matches.": "일치하는 세션이 없습니다.",
   "Searching…": "검색 중…",

@@ -1747,6 +1747,7 @@ export default {
   "draft in its input": "brouillon dans son champ de saisie",
   "this session": "cette session",
   "Project menu": "Menu du projet",
+  "Path copied": "Chemin copié",
   "path copied": "chemin copié",
   "No session matches.": "Aucune session correspondante.",
   "Searching…": "Recherche…",

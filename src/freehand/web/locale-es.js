@@ -1713,6 +1713,7 @@ export default {
   "draft in its input": "borrador en su campo de entrada",
   "this session": "esta sesión",
   "Project menu": "Menú del proyecto",
+  "Path copied": "Ruta copiada",
   "path copied": "ruta copiada",
   "No session matches.": "Ninguna sesión coincide.",
   "Searching…": "Buscando…",

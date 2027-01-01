@@ -231,3 +231,16 @@ def test_invalid_connection_region_shows_localized_example(client, chrome_page):
     }})()""")
     page.wait_for("$('notice').textContent.includes('Gib eine Region wie us-east-1 ein.')")
     assert page.eval(f"{region}.value") == 'nowhere'
+
+
+
+def test_russian_shows_the_rename_tooltip_path_confirmation_and_undo_label(client, chrome_page):
+    page = chrome_page
+    start(page, client, wb.create(client))
+    page.eval("freehandLanguage('ru')")
+    page.wait_for("document.documentElement.lang === 'ru'")
+    # The tooltip on the conversation title is chrome, even though the title's words are not translated.
+    page.wait_for("$('title').title === 'Переименовать (Enter или F2)'")
+    assert page.eval("freehandI18n.translate('Undo these')") == 'Отменить все изменения'
+    page.eval("toast('path copied')")
+    page.wait_for("$('toasts').textContent === 'Путь скопирован'")
