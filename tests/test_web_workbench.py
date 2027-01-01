@@ -965,3 +965,32 @@ def test_git_names_an_untracked_file_as_a_person_would_and_offers_the_commit_onc
     chrome_page.wait_for(f"{commit}?.classList.contains('ink')")
     assert chrome_page.eval("document.querySelector('.git-files .git-st').textContent") == "A"
     assert not chrome_page.exceptions
+
+
+
+def test_csv_row_numbers_scroll_with_their_rows_while_the_headings_stay(client, chrome_page):
+    page = chrome_page
+    sid = create(client)
+    (client.hub.cwd / 'sample.csv').write_text('a,b\n' + 'foo,bar\n' * 120)
+    start(page, client, sid)
+    page.eval("previewFile(view.session, 'sample.csv')")
+    page.wait_for("Boolean(document.querySelector('.data-table'))")
+
+    def offsets():
+        return page.eval("""(() => {
+            const box = document.querySelector('.file-preview').getBoundingClientRect();
+            const tops = (sel) => [...document.querySelectorAll(sel)]
+                .map((n) => Math.round(n.getBoundingClientRect().top - box.top));
+            return [tops('.data-table tr:nth-child(n+2):nth-child(-n+5) th:first-child'),
+                    tops('.data-table tr:first-child th:nth-child(-n+2)')];
+        })()""")
+
+    numbers, heads = offsets()
+    assert numbers == sorted(numbers) and len(set(numbers)) == 4
+    page.eval("document.querySelector('.file-preview').scrollTop = 500")
+    scrolled, pinned = offsets()
+    # The heading row stays pinned at the top of the preview ...
+    assert pinned[0] == pinned[1] and 0 <= pinned[0] < heads[0]
+    # ... while each row number scrolls with its data instead of piling up there.
+    assert scrolled == sorted(set(scrolled)) and len(set(scrolled)) == 4
+    assert scrolled[-1] < pinned[0]
